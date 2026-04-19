@@ -1,0 +1,16 @@
+from collections import defaultdict
+import time
+
+request_count = defaultdict(int)
+TIME_WINDOW = 5
+LIMIT = 10
+
+def is_allowed(ip):
+    current_time = int(time.time())
+    key = (ip, current_time // TIME_WINDOW)
+
+    request_count[key] += 1
+
+    if request_count[key] > LIMIT:
+        return False
+    return True
